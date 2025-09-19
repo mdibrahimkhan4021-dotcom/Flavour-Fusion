@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlavorFusion - Delicious Recipes</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <button id="theme-toggle" style="float:right; margin-left:1em; padding:6px 14px; border-radius:5px; border:none; background:#292f36; color:#fff; cursor:pointer;">🌙 Night Mode</button>
+            <div class="logo">
+                <h1>FlavorFusion</h1>
+                <p>Discover Culinary Excellence</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="#recipes">Recipes</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Search recipes...">
+                <button id="search-button"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Discover Amazing Recipes</h2>
+                <p>From quick weeknight dinners to impressive dinner party dishes</p>
+                <a href="#recipes" class="btn">Explore Recipes</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="featured" class="featured">
+        <div class="container">
+            <h2 class="section-title">Featured Recipes</h2>
+            <div class="featured-grid">
+                <!-- Featured recipes will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <section id="recipes" class="recipes">
+        <div class="container">
+            <h2 class="section-title">All Recipes</h2>
+            <div class="filter-container">
+                <div class="filter">
+                    <label for="category-filter">Category:</label>
+                    <select id="category-filter">
+                        <option value="all">All Categories</option>
+                        <option value="breakfast">Breakfast</option> 
+                        <option value="lunch">Lunch</option>
+                        <option value="dinner">Dinner</option>
+                        <option value="dessert">Dessert</option>
+                        <option value="vegetarian">Vegetarian</option>
+                    </select>
+                </div>
+                <div class="filter">
+                    <label for="time-filter">Prep Time:</label>
+                    <select id="time-filter">
+                        <option value="all">Any Time</option>
+                        <option value="quick">Quick (< 30 min)</option>
+                        <option value="medium">Medium (30-60 min)</option>
+                        <option value="long">Long (> 60 min)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="recipes-grid" id="recipes-container">
+                <!-- Recipes will be loaded dynamically -->
+            </div>
+            <div class="pagination" id="pagination">
+                <!-- Pagination will be added dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <section id="categories" class="categories">
+        <div class="container">
+            <h2 class="section-title">Browse by Category</h2>
+            <div class="category-grid">
+                <div class="category-card" data-category="breakfast">
+                    <img src="images/breakfast.jpg" alt="Breakfast">
+                    <h3>Breakfast</h3>
+                </div>
+                <div class="category-card" data-category="lunch">
+                    <img src="images/lunch.webp" alt="Lunch">
+                    <h3>Lunch</h3>
+                </div>
+                <div class="category-card" data-category="dinner">
+                    <img src="images/dinner.webp" alt="Dinner">
+                    <h3>Dinner</h3>
+                </div>
+                <div class="category-card" data-category="dessert">
+                    <img src="images/dessert.jpeg" alt="Dessert">
+                    <h3>Dessert</h3>
+                </div>
+                <div class="category-card" data-category="vegetarian">
+                    <img src="images/veg.jpg" alt="Vegetarian">
+                    <h3>Vegetarian</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="newsletter" class="newsletter">
+        <div class="container">
+            <h2>Subscribe to Our Newsletter</h2>
+            <p>Get weekly recipe inspiration delivered to your inbox</p>
+            <form id="newsletter-form">
+                <input type="email" id="email" placeholder="Your email address" required>
+                <button type="submit" class="btn">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About FlavorFusion</h2>
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="/images/logoo.png" alt="About FlavorFusion">
+                </div>
+                <div class="about-text">
+                    <p>FlavorFusion was founded in 2023 with a simple mission: to share delicious, accessible recipes with food lovers around the world.</p>
+                    <p>Our team of passionate chefs and home cooks test every recipe multiple times to ensure they're perfect before sharing them with you.</p>
+                    <p>We believe good food brings people together and creates lasting memories. Whether you're a novice cook or an experienced chef, we have recipes that will inspire you.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <p><i class="fas fa-envelope"></i> hello@flavorfusion.com</p>
+                    <p><i class="fas fa-phone"></i> 0987654321</p>
+                    <div class="social-links">
+                        <a href="https://facebook.com/" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/lbrahim_khan_21/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://twitter.com/" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://pinterest.com/" target="_blank" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <!-- EmailJS Contact Form -->
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="user_name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="user_email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                    <p style="font-size: 0.9em; color: #888;">Powered by <a href="https://www.emailjs.com/" target="_blank">EmailJS</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 FlavorFusion. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Recipe Detail Modal -->
+    <div id="recipe-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modal-recipe-content">
+                <!-- Recipe details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="recipes.js"></script>
+        <script>
+            // Night theme toggle
+            const themeToggle = document.getElementById('theme-toggle');
+            themeToggle.addEventListener('click', function() {
+                document.body.classList.toggle('night-theme');
+                if(document.body.classList.contains('night-theme')) {
+                    themeToggle.textContent = '☀️ Day Mode';
+                } else {
+                    themeToggle.textContent = '🌙 Night Mode';
+                }
+            });
+        </script>
+        <script>
+            // Initialize EmailJS with your user ID (replace 'YOUR_USER_ID')
+            (function(){
+                emailjs.init('YOUR_USER_ID');
+            })();
+
+            document.getElementById('contact-form').addEventListener('submit', function(event) {
+                event.preventDefault();
+                emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', this)
+                    .then(function() {
+                        alert('Message sent successfully!');
+                        document.getElementById('contact-form').reset();
+                    }, function(error) {
+                        alert('Failed to send message. Please try again later.');
+                    });
+            });
+        </script>
+</body>
+</html>
